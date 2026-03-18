@@ -2,7 +2,7 @@ import React from "react";
 import "./Portfolio.css";
 import Cards from "./Cards.jsx";
 import myImage from "../assets/imgs/i.jpeg";
-import logo from "../assets/imgs/Bin Annour.jpg";
+import logo from "../assets/imgs/0F172A.png";
 import myPic from "../assets/imgs/bin2nonbg.png";
 import { Helmet } from "react-helmet";
 import design1 from "../assets/imgs/huda's_post.png";

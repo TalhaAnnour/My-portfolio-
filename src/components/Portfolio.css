@@ -2,31 +2,34 @@
 *{
   margin:0;
   padding:0;
-  box-sizing:border-box;
 }
 
 html{
   scroll-behavior:smooth;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 :root {
   --primary-color: #ffffff;
   --secondary-color: #b7b7b7;
   --accent-color: #333333;
-  --bg-overlay: rgba(0,0,0,0.4);
+  --bg-overlay: #0F172A;
   --card-bg: rgba(255,255,255,0.08);
   --hover-bg: rgba(255,255,255,0.2);
-  --shadow: rgba(0,0,0,0.5);
+  --shadow: #0F172A;
   --transition: all 0.3s ease;
 }
 
 body{
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%), url("../assets/imgs/bg.jpg") center/cover no-repeat;
+  background: linear-gradient(135deg, #3a4987 0%, #0F172A 100%), url("../assets/imgs/bg.jpg") center/cover no-repeat;
   background-blend-mode: overlay;
   min-height:100vh;
   display:flex;
   justify-content:center;
+  padding: 10px;
   color: var(--primary-color);
 }
 
@@ -66,6 +69,10 @@ header{
 }
 
 .menu-btn:hover {
+  transform: scale(1.1);
+}
+
+.menu-btn:focus {
   transform: scale(1.1);
 }
 
@@ -136,6 +143,15 @@ li:hover{
   transform: translateY(-2px);
 }
 
+li:focus::before {
+  width: 100%;
+}
+
+li:focus{
+  color:#000;
+  transform: translateY(-2px);
+}
+
 /* HERO SECTION */
 
 .sec1{
@@ -170,6 +186,23 @@ li:hover{
   animation: fadeInRight 1s ease-out 0.5s both;
 }
 
+.sec2{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:40px;
+  padding:60px 0;
+  flex-wrap:wrap;
+}
+
+.sec2 .right{
+  display:flex;
+  justify-content:center;
+  flex-direction: column;
+  gap: 30px;
+}
+
 /* PROFILE IMAGE */
 
 .mypic{
@@ -183,6 +216,10 @@ li:hover{
 }
 
 .mypic:hover {
+  transform: scale(1.05) rotate(5deg);
+}
+
+.mypic:focus {
   transform: scale(1.05) rotate(5deg);
 }
 
@@ -243,6 +280,11 @@ p{
   box-shadow: 0 12px 30px var(--shadow);
 }
 
+.i:focus {
+  transform: scale(1.02);
+  box-shadow: 0 12px 30px var(--shadow);
+}
+
 /* SERVICES */
 
 .services{
@@ -271,6 +313,12 @@ p{
 }
 
 .service1:hover{
+  transform:translateY(-10px) scale(1.02);
+  box-shadow:0 15px 30px var(--shadow);
+  background: var(--hover-bg);
+}
+
+.service1:focus{
   transform:translateY(-10px) scale(1.02);
   box-shadow:0 15px 30px var(--shadow);
   background: var(--hover-bg);
@@ -328,6 +376,11 @@ p{
   box-shadow: 0 8px 25px var(--shadow);
 }
 
+.design-photos img:focus{
+  transform:scale(1.05) rotate(2deg);
+  box-shadow: 0 8px 25px var(--shadow);
+}
+
 /* BACKGROUND GRID */
 
 .bg{
@@ -347,6 +400,11 @@ p{
 }
 
 .bg div:hover{
+  transform:scale(1.05);
+  background:rgba(255,255,255,0.2);
+}
+
+.bg div:focus{
   transform:scale(1.05);
   background:rgba(255,255,255,0.2);
 }
@@ -479,6 +537,11 @@ p{
   box-shadow: 0 4px 15px var(--shadow);
 }
 
+.contact-info p:focus {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px var(--shadow);
+}
+
 /* SOCIAL LINKS */
 
 .socials{
@@ -513,6 +576,17 @@ p{
 }
 
 .socials a:hover{
+  background: var(--primary-color);
+  color:black;
+  transform:translateY(-5px);
+  box-shadow: 0 8px 20px var(--shadow);
+}
+
+.socials a:focus::before {
+  left: 100%;
+}
+
+.socials a:focus{
   background: var(--primary-color);
   color:black;
   transform:translateY(-5px);
@@ -585,6 +659,36 @@ h1{
   font-size:2rem;
 }
 
+.sec2{
+  padding:40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap:30px;
+
+}
+
+.services{
+  padding:40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap:30px;
+  width: fit-content;
+}
+
+header{
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.menu-btn{
+  display:block;
+  position: absolute;
+  right: 20px;
+}
+
+
 h2{
   font-size:1.2rem;
 }
@@ -630,6 +734,58 @@ ul{
 .socials a{
   width:100%;
   text-align:center;
+}
+
+li {
+  padding: 10px 15px;
+}
+
+.service1 {
+  padding: 25px 20px;
+}
+
+.contact-info p {
+  padding: 15px 20px;
+}
+
+.socials a {
+  padding: 15px 24px;
+}
+
+p {
+  font-size:16px;
+}
+
+h1 {
+  font-size:1.8rem;
+}
+
+.hd {
+  font-size:2.1rem;
+}
+
+h2 {
+  font-size:1.3rem;
+}
+
+.mypic {
+  width:190px;
+}
+
+.i {
+  max-width:300px;
+}
+
+.contact {
+  padding:30px 20px;
+}
+
+.contact h2 {
+  font-size:2rem;
+}
+
+.socials {
+  gap:15px;
 }
 
 }
